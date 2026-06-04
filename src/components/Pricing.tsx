@@ -224,25 +224,6 @@ export default function Pricing() {
           </div>
         </div>
 
-        {/* Special Offer */}
-        <div className="mt-16 hero-gradient rounded-2xl p-8 text-center text-white">
-          <h3 className="text-2xl font-bold mb-4">
-            First-Time Visitor Bonus! 🎉
-          </h3>
-          <p className="text-lg mb-6">
-            Get a complimentary drink and branded merchandise on your first
-            visit. Plus, refer a friend and both of you get 10% off your next
-            booking!
-          </p>
-          <a
-            href="https://forms.gle/X6XRufwUn7dJrNf76"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block bg-white text-amber-600 px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105"
-          >
-            Claim Your Bonus
-          </a>
-        </div>
       </div>
     </section>
   );
