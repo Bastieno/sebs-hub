@@ -32,19 +32,12 @@ for (const w of [1000, 2000])
 // The power cut hero needs the same view by day and by night. Until there is a
 // real night photo, the dark one is an edit of the daytime one. Once there are
 // two real photos, use scripts/hero-photo.mjs and delete this part.
-const front = await sharp(photo('Exterior', 'hub-front-view-2.png'))
-  .extract({ left: 6, top: 0, width: 1488, height: 890 }).removeAlpha().png().toBuffer()
-const plates = [
-  { left: 1202, top: 615, width: 56, height: 33 },
-  { left: 68, top: 581, width: 38, height: 20 },
-]
-const { data, info } = await sharp(front)
-  .composite(await Promise.all(plates.map(async (p) => ({
-    input: await sharp(front).extract(p).blur(7).toBuffer(), left: p.left, top: p.top,
-  }))))
+const { data, info } = await sharp(photo('Exterior', 'hub-front-view-2.png'))
+  .extract({ left: 6, top: 0, width: 1488, height: 890 }).removeAlpha()
   .raw().toBuffer({ resolveWithObject: true })
 const { width: W, height: H, channels: C } = info
 const dark = Buffer.alloc(W * H * 3)
+const bright = Buffer.alloc(W * H * 3)
 const lit = Buffer.alloc(W * H * 4)
 for (let y = 0; y < H; y++)
   for (let x = 0; x < W; x++) {
@@ -56,8 +49,16 @@ for (let y = 0; y < H; y++)
     dark[k] = 9 + d * 24
     dark[k + 1] = 11 + d * 30
     dark[k + 2] = 16 + d * 44
-    const onSign = x > 551 && x < 851 && y > 288 && y < 335 && !(x > 838 && y > 320)
+    // A pale bracket beside the last letter, faded into the shadow behind it.
+    const onBracket = x > 838 && x < 862 && y > 320 && y < 340
+    const onSign = !onBracket && x > 551 && x < 851 && y < 335 && y > (x > 664 && x < 684 ? 283 : 288)
     const onLamp = x > 1090 && x < 1118 && y > 380 && y < 406 && light > 0.55
+    // By day, a little darker than the original, with the faded letters yellow.
+    const letter = onSign ? Math.max(0, Math.min(1, (light - 0.4) / 0.14)) : 0
+    const shade = 0.72 + 0.4 * light
+    const yellow = [250 * shade, 186 * shade, 12 * shade]
+    for (let c = 0; c < 3; c++)
+      bright[k + c] = Math.min(255, (data[i + c] / 255) ** 1.35 * (onBracket ? 70 : 238) * (1 - letter) + yellow[c] * letter)
     if (onSign) lit.set([255, 204, 20, Math.max(0, Math.min(1, (light - 0.5) / 0.14)) * 255], j)
     else if (onLamp) lit.set([255, 218, 160, Math.min(255, (light - 0.55) * 700)], j)
   }
@@ -72,7 +73,7 @@ const night = await sharp(dark, { raw: { width: W, height: H, channels: 3 } })
     { input: glow },
   ])
   .png().toBuffer()
-const day = await sharp(data, { raw: info }).png().toBuffer()
+const day = await sharp(bright, { raw: { width: W, height: H, channels: 3 } }).png().toBuffer()
 await heroPhotos(day, night)
 
 // Logo: yellow on black becomes a shape we can colour with CSS.
