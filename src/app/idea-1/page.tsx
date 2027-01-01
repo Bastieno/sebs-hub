@@ -45,8 +45,8 @@ export default function IdeaOne() {
               <span className="when-on" aria-hidden="true">A desk in Bodija,<br />any hour.</span>
             </h1>
             <p>
-              Seb’s Hub is a co-working space in Bodija, Ibadan, with light 24 hours a day.
-              From {naira(hourly)} an hour.
+              Seb’s Hub is a <span className="whitespace-nowrap">co-working</span> space in Bodija, Ibadan, with light 24&nbsp;hours&nbsp;a&nbsp;day.
+              From {naira(hourly)}&nbsp;an&nbsp;hour.
             </p>
             <div className="hero-actions">
               <a className="button" href="#hours">Pick your hours</a>
