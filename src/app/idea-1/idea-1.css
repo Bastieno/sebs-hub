@@ -20,12 +20,12 @@ html[data-power='on'], html[data-power='on'] body, html[data-power='on'] .hero-t
 .one .top nav { display: flex; gap: 32px; margin-left: auto; font-weight: 550; }
 .one .top nav a { padding: 10px 0; }
 .one .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
-html[data-power='on'] .one .top nav { color: #14171d; }
+html[data-power='on'] .one .top { color: #14171d; }
 .one .hero .power { position: absolute; right: var(--edge); bottom: 44px; background: var(--bg); color: var(--fg); padding: 10px 18px 10px 12px; }
 
 .one .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; padding: 0; overflow: hidden; }
 .hero-photo, .hero-photo img { position: absolute; inset: 0; }
-.site .hero-photo img { height: 100%; object-fit: cover; object-position: 60% 22%; }
+.site .hero-photo img { height: 100%; object-fit: cover; object-position: 50% 40%; }
 .hero-photo .night { transition: opacity 0.07s linear; }
 html[data-power='on'] .hero-photo .night { opacity: 0; transition: opacity 0.6s ease; }
 .hero-text { position: absolute; left: 0; bottom: 0; width: min(47%, 760px); min-width: 560px; background: var(--bg); padding: 40px 48px 44px var(--edge); }
@@ -81,7 +81,7 @@ html[data-power='on'] .when-on { visibility: visible; }
   .one .power[aria-checked='true'] i::after { transform: none; }
   .one .hero { height: auto; min-height: 0; max-height: none; }
   .hero-photo { position: relative; inset: auto; height: 50svh; }
-  .site .hero-photo img { object-position: 64% 20%; }
+  .site .hero-photo img { object-position: 47% 50%; }
   .hero-text { position: static; width: auto; min-width: 0; padding: 28px var(--edge) 0; }
   .hero-text p { font-size: 18px; margin-top: 16px; }
   .hero-text h1 { font-size: min(44px, 10.2vw); }

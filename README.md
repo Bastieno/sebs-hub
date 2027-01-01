@@ -9,6 +9,7 @@ The site for Seb's Hub, a co-working space in Bodija, Ibadan. Built with Next.js
 | Which home page shows on which day | `src/settings.ts` |
 | Prices, hours, plans, contact details, reviews | `src/content.ts` |
 | Photos | `scripts/prepare-photos.mjs` makes the sizes in `public/photos` |
+| The day and night photos on the power cut page | `node scripts/hero-photo.mjs day.jpg night.jpg` |
 
 ### The two home pages
 
