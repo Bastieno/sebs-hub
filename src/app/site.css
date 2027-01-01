@@ -39,7 +39,8 @@ body { background: var(--bg); font-family: var(--font-archivo), system-ui, sans-
 .power i::after { content: ''; position: absolute; inset: 4px 4px auto; height: 14px; background: currentColor; transform: translateY(16px); transition: transform 0.09s; }
 .power[aria-checked='true'] i::after { transform: none; }
 
-/* Hours picker */
+/* Hours picker. It follows its own width, since it can sit in a column. */
+.picker { container-type: inline-size; }
 .picker-ask { font-size: clamp(24px, 3vw, 40px); line-height: 1.55; font-weight: 500; letter-spacing: -0.01em; }
 .picker-ask select { appearance: none; font: inherit; font-weight: 700; color: inherit; background: transparent; border-bottom: 3px solid var(--yellow); padding: 0 4px; cursor: pointer; text-align: center; field-sizing: content; }
 .site option { background: var(--bg); color: var(--fg); font-size: 18px; }
@@ -62,6 +63,17 @@ body { background: var(--bg); font-family: var(--font-archivo), system-ui, sans-
 .plans li { display: grid; grid-template-columns: 1fr 2fr auto; gap: 8px 32px; align-items: baseline; border-top: 1px solid var(--rule); padding: 22px 0; }
 .plans strong, .plans b { font-size: clamp(22px, 2.4vw, 30px); font-weight: 650; }
 .plans em { display: block; font-style: normal; color: var(--dim); }
+
+@container (max-width: 600px) {
+  .strip { grid-template-columns: 1fr; row-gap: 52px; }
+  .strip-half .strip-hour:nth-of-type(12) { border-right: 1px solid var(--rule); }
+  .strip-hour { height: 72px; }
+  .plans li { grid-template-columns: 1fr auto; }
+  .plans span { grid-row: 2; grid-column: 1 / -1; }
+}
+@container (max-width: 440px) {
+  .answer .button { width: 100%; text-align: center; }
+}
 
 /* Contact */
 .details div { border-top: 1px solid var(--rule); padding: 16px 0; display: grid; grid-template-columns: 10em 1fr; gap: 16px; }
@@ -91,12 +103,6 @@ body { background: var(--bg); font-family: var(--font-archivo), system-ui, sans-
 
 @media (max-width: 760px) {
   .site { font-size: 17px; }
-  .strip { grid-template-columns: 1fr; row-gap: 52px; }
-  .strip-half .strip-hour:nth-of-type(12) { border-right: 1px solid var(--rule); }
-  .strip-hour { height: 72px; }
-  .answer .button { width: 100%; text-align: center; }
-  .plans li { grid-template-columns: 1fr auto; }
-  .plans span { grid-row: 2; grid-column: 1 / -1; }
   .reviews, .contact-form { grid-template-columns: 1fr; }
   .details div { grid-template-columns: 1fr; gap: 2px; }
 }

@@ -85,11 +85,11 @@ export default function IdeaTwo() {
             <div>
               <h2><span className="sr-only">Be </span>here at 9am. Or at 2am.</h2>
               <p>Choose your hours and we’ll find the cheapest way to pay for them.</p>
+              <div className="full">
+                <HoursPicker />
+                <p className="included">Everything comes with {included.slice(0, -1).join(', ')} and {included.at(-1)}.</p>
+              </div>
             </div>
-          </div>
-          <div className="full">
-            <HoursPicker />
-            <p className="included">Everything comes with {included.slice(0, -1).join(', ')} and {included.at(-1)}.</p>
           </div>
         </section>
 
