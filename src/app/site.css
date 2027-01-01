@@ -84,7 +84,13 @@ body { background: var(--bg); font-family: var(--font-archivo), system-ui, sans-
 .contact-form input, .contact-form select, .contact-form textarea { width: 100%; font: inherit; color: inherit; background: transparent; border: 0; border-bottom: 2px solid var(--dim); border-radius: 0; padding: 9px 0; min-height: 46px; }
 .contact-form [aria-invalid='true'] { border-color: var(--error, #ff9a7a); }
 .field-error { color: var(--error, #ff9a7a); font-size: 16px; margin-top: 6px; }
-.form-status { margin-top: 14px; min-height: 1.5em; }
+.form-failed { color: var(--error, #ff9a7a); font-weight: 600; margin-top: 16px; }
+.form-sent { border-top: 1px solid var(--rule); margin-top: 28px; padding-top: 28px; font-size: 20px; overflow-wrap: anywhere; }
+.form-sent-title { font-size: clamp(38px, 4.6vw, 60px); font-weight: 700; font-stretch: 88%; letter-spacing: -0.015em; line-height: 1; margin-bottom: 20px; }
+.form-sent a { white-space: nowrap; }
+.write:has(.form-sent) h3 { display: none; }
+.form-sent button { margin-top: 20px; padding: 10px 0; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.form-sent button:hover { text-decoration-thickness: 2px; }
 
 .reviews { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .reviews blockquote { font-size: clamp(26px, 3.2vw, 44px); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }

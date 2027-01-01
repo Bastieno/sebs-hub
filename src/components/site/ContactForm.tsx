@@ -1,17 +1,20 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { contact } from '@/content'
 import { inquirySchema, topics, type Inquiry } from '@/lib/inquiry'
 
 export default function ContactForm() {
-  const [status, setStatus] = useState<'idle' | 'sent' | 'failed'>('idle')
+  const [sent, setSent] = useState<Inquiry | null>(null)
+  const [failed, setFailed] = useState(false)
+  const result = useRef<HTMLDivElement>(null)
   const {
     register,
     handleSubmit,
     reset,
+    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<Inquiry>({
     resolver: zodResolver(inquirySchema),
@@ -19,7 +22,7 @@ export default function ContactForm() {
   })
 
   const send = async (inquiry: Inquiry) => {
-    setStatus('idle')
+    setFailed(false)
     try {
       const res = await fetch('/api/inquiry', {
         method: 'POST',
@@ -27,12 +30,19 @@ export default function ContactForm() {
         body: JSON.stringify(inquiry),
       })
       if (!res.ok) throw new Error()
-      setStatus('sent')
       reset()
+      setSent(inquiry)
     } catch {
-      setStatus('failed')
+      setFailed(true)
     }
   }
+
+  // On a phone the result can land below the screen, so bring it into view.
+  useEffect(() => {
+    if (!sent && !failed) return
+    result.current?.focus({ preventScroll: true })
+    result.current?.scrollIntoView({ block: 'center' })
+  }, [sent, failed])
 
   const field = (name: keyof Inquiry) => ({
     id: name,
@@ -43,6 +53,24 @@ export default function ContactForm() {
   const error = (name: keyof Inquiry) =>
     errors[name] && (
       <p className="field-error" id={`${name}-error`}>{errors[name]?.message}</p>
+    )
+
+  if (sent)
+    return (
+      <div className="form-sent" ref={result} tabIndex={-1}>
+        <p className="form-sent-title">Message sent.</p>
+        <p>Thank you, {sent.name}. We’ll reply to {sent.email}.</p>
+        <p>In a hurry? Call or WhatsApp <a href={contact.phoneLink}>{contact.phone}</a>.</p>
+        <button
+          type="button"
+          onClick={() => {
+            setSent(null)
+            requestAnimationFrame(() => setFocus('name'))
+          }}
+        >
+          Send another message
+        </button>
+      </div>
     )
 
   return (
@@ -81,10 +109,11 @@ export default function ContactForm() {
         <button className="button" type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Sending…' : 'Send message'}
         </button>
-        <p role="status" className="form-status">
-          {status === 'sent' && 'Message sent. We’ll get back to you soon.'}
-          {status === 'failed' && `That didn’t send. Please try again, or call ${contact.phone}.`}
-        </p>
+        {failed && (
+          <div className="form-failed" ref={result} tabIndex={-1}>
+            <p>That didn’t send. Your message is still here, so please try again, or call <a href={contact.phoneLink} className="whitespace-nowrap">{contact.phone}</a>.</p>
+          </div>
+        )}
       </div>
     </form>
   )
