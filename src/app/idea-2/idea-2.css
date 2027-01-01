@@ -10,7 +10,7 @@
 /* The ribs stop above the words, because text is hard to read across them. */
 .open-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; background: var(--bg); margin: 0 calc(var(--edge) * -1) -24px; padding: 32px var(--edge) 36px; }
 .close .open-row { margin-bottom: -64px; }
-.open-row p { font-size: clamp(21px, 17.5px + 0.9vw, 28px); font-weight: 500; max-width: 30em; line-height: 1.4; text-wrap: balance; }
+.open-row p { font-size: clamp(24px, 17px + 1.5vw, 38px); font-weight: 700; font-stretch: 88%; letter-spacing: -0.015em; line-height: 1.15; max-width: 25em; text-wrap: balance; }
 .tube, .tube-core { transition: stroke 0.12s; }
 .tube-halo { transition: opacity 0.18s; }
 
