@@ -14,7 +14,7 @@ import './idea-1.css'
 export const metadata: Metadata = {
   title: "Seb's Hub: co-working in Bodija, Ibadan, with light 24/7",
   description: `A co-working space on Awolowo Avenue, Bodija, Ibadan. Open 24 hours, with solar, grid and generator power. From ${naira(hourly)} an hour.`,
-  robots: { index: false },
+  alternates: { canonical: '/' },
 }
 
 export default function IdeaOne() {

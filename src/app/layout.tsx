@@ -14,10 +14,10 @@ const archivo = Archivo({
   variable: '--font-archivo',
 })
 
+// Each home page sets its own title and description.
 export const metadata: Metadata = {
-  title: "Seb's Hub - Your Work Deserves Better Than Just Wi-Fi",
-  description: 'A flexible, solar-powered coworking space built for creators, professionals, and remote teams in Lagos & Ibadan.',
-  keywords: 'coworking space, Lagos, Ibadan, solar powered, flexible workspace, remote work',
+  metadataBase: new URL('https://sebs-hub.vercel.app'),
+  title: "Seb's Hub",
 }
 
 export default function RootLayout({

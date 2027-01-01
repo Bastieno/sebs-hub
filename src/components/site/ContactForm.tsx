@@ -3,34 +3,8 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import emailjs from '@emailjs/browser'
 import { contact } from '@/content'
-
-const schema = z.object({
-  name: z.string().min(2, 'Please enter your name').max(50, 'Please use 50 characters or fewer'),
-  email: z.string().email('Please enter a valid email address'),
-  phone: z
-    .string()
-    .optional()
-    .refine((v) => !v || /^\+?\d{7,16}$/.test(v.replace(/[\s\-()]/g, '')), 'Please enter a valid phone number'),
-  inquiryType: z.string().min(1, 'Please choose one'),
-  message: z
-    .string()
-    .min(10, 'Please write at least 10 characters')
-    .max(1000, 'Please use 1,000 characters or fewer'),
-})
-type Fields = z.infer<typeof schema>
-
-// The values on the left are what the EmailJS template receives.
-const topics = {
-  booking: 'Booking',
-  membership: 'Weekly or monthly plans',
-  event: 'Private office, training or event',
-  partnership: 'Working together',
-  story: 'Sharing my story',
-  other: 'Something else',
-}
+import { inquirySchema, topics, type Inquiry } from '@/lib/inquiry'
 
 export default function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sent' | 'failed'>('idle')
@@ -39,36 +13,20 @@ export default function ContactForm() {
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<Fields>({
-    resolver: zodResolver(schema),
+  } = useForm<Inquiry>({
+    resolver: zodResolver(inquirySchema),
     defaultValues: { name: '', email: '', phone: '', inquiryType: '', message: '' },
   })
 
-  const send = async (data: Fields) => {
+  const send = async (inquiry: Inquiry) => {
     setStatus('idle')
     try {
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || '',
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || '',
-        {
-          from_name: data.name,
-          from_email: data.email,
-          phone: data.phone || 'Not provided',
-          inquiry_type: data.inquiryType,
-          message: data.message,
-          to_email: contact.email,
-          time: new Date().toLocaleString('en-US', {
-            weekday: 'long',
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit',
-            timeZoneName: 'short',
-          }),
-        },
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || '',
-      )
+      const res = await fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(inquiry),
+      })
+      if (!res.ok) throw new Error()
       setStatus('sent')
       reset()
     } catch {
@@ -76,13 +34,13 @@ export default function ContactForm() {
     }
   }
 
-  const field = (name: keyof Fields) => ({
+  const field = (name: keyof Inquiry) => ({
     id: name,
     'aria-invalid': !!errors[name],
     'aria-describedby': errors[name] ? `${name}-error` : undefined,
     ...register(name),
   })
-  const error = (name: keyof Fields) =>
+  const error = (name: keyof Inquiry) =>
     errors[name] && (
       <p className="field-error" id={`${name}-error`}>{errors[name]?.message}</p>
     )

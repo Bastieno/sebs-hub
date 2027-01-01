@@ -12,7 +12,7 @@ import './idea-2.css'
 export const metadata: Metadata = {
   title: "Seb's Hub: this must be the place. Co-working in Bodija, Ibadan",
   description: `A co-working space on Awolowo Avenue, Bodija, Ibadan. Open 24 hours, with solar, grid and generator power. From ${naira(hourly)} an hour.`,
-  robots: { index: false },
+  alternates: { canonical: '/' },
 }
 
 const seats = [
