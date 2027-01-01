@@ -21,20 +21,22 @@ html[data-power='on'], html[data-power='on'] body, html[data-power='on'] .hero-t
 .one .top nav a { padding: 10px 0; }
 .one .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 html[data-power='on'] .one .top { color: #14171d; }
-.one .hero .power { position: absolute; right: var(--edge); bottom: 44px; background: var(--bg); color: var(--fg); padding: 10px 18px 10px 12px; }
+/* The switch sits in the photo's corner, on the same colour as the words below. */
+.one .hero .power { position: absolute; right: 0; bottom: 0; background: var(--bg); color: var(--fg); padding: 12px var(--edge) 12px 16px; }
 
-.one .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; padding: 0; overflow: hidden; }
+.one .hero { display: flex; flex-direction: column; height: 100svh; min-height: 620px; max-height: 1200px; padding: 0; }
+.hero-view { position: relative; flex: 1; overflow: hidden; }
 .hero-photo, .hero-photo img { position: absolute; inset: 0; }
-.site .hero-photo img { height: 100%; object-fit: cover; object-position: 50% 40%; }
+.site .hero-photo img { height: 100%; object-fit: cover; object-position: 50% 42%; }
 .hero-photo .night { transition: opacity 0.07s linear; }
 html[data-power='on'] .hero-photo .night { opacity: 0; transition: opacity 0.6s ease; }
-.hero-text { position: absolute; left: 0; bottom: 0; width: min(47%, 760px); min-width: 560px; background: var(--bg); padding: 40px 48px 44px var(--edge); }
-.hero-text h1 { font-size: clamp(40px, 4.6vw, 80px); display: grid; white-space: nowrap; }
+.hero-text { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--edge); align-items: start; background: var(--bg); padding: clamp(28px, 4.5svh, 48px) var(--edge) clamp(28px, 5svh, 56px); }
+.hero-text h1 { grid-row: 1 / 3; font-size: clamp(38px, 5vw, 88px); display: grid; white-space: nowrap; }
 .hero-text h1 span { grid-area: 1 / 1; }
 .when-on, html[data-power='on'] .when-off { visibility: hidden; }
 html[data-power='on'] .when-on { visibility: visible; }
-.hero-text p { margin-top: 20px; font-size: 20px; max-width: 29em; }
-.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 26px; font-weight: 600; }
+.hero-text p { font-size: 20px; max-width: 29em; }
+.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 24px; font-weight: 600; }
 
 .inside-wide { margin: clamp(40px, 5vw, 72px) calc(var(--edge) * -1) 0; }
 
@@ -75,14 +77,14 @@ html[data-power='on'] .when-on { visibility: visible; }
   .one .top nav { gap: 18px; font-size: 16px; }
   .logo { width: 62px; height: 56px; }
   .one .top nav a:first-child { display: none; }
-  .one .hero .power { bottom: auto; top: calc(50svh - 58px); right: 0; padding: 6px var(--edge) 6px 10px; font-size: 16px; }
+  .one .hero .power { padding: 6px var(--edge) 6px 10px; font-size: 16px; }
   .one .power i { width: 23px; height: 34px; }
   .one .power i::after { height: 11px; transform: translateY(11px); }
   .one .power[aria-checked='true'] i::after { transform: none; }
   .one .hero { height: auto; min-height: 0; max-height: none; }
-  .hero-photo { position: relative; inset: auto; height: 50svh; }
+  .hero-view { flex: none; height: 50svh; }
   .site .hero-photo img { object-position: 47% 50%; }
-  .hero-text { position: static; width: auto; min-width: 0; padding: 28px var(--edge) 0; }
+  .hero-text { display: block; padding: 28px var(--edge) 0; }
   .hero-text p { font-size: 18px; margin-top: 16px; }
   .hero-text h1 { font-size: min(44px, 10.2vw); }
   .hero-actions { gap: 14px 22px; flex-wrap: wrap; }

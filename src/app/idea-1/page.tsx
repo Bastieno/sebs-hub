@@ -33,11 +33,14 @@ export default function IdeaOne() {
 
       <main id="top" tabIndex={-1}>
         <section className="hero">
-          <div className="hero-photo" role="img" aria-label="The front of Seb's Hub: a black building with large yellow letters">
-            {/* eslint-disable @next/next/no-img-element */}
-            <img className="day" alt="" src="/photos/hero-day-2000.webp" srcSet="/photos/hero-day-1000.webp 1000w, /photos/hero-day-2000.webp 2000w" sizes="(max-width: 760px) 180vw, 100vw" />
-            <img className="night" alt="" src="/photos/hero-night-2000.webp" srcSet="/photos/hero-night-1000.webp 1000w, /photos/hero-night-2000.webp 2000w" sizes="(max-width: 760px) 180vw, 100vw" />
-            {/* eslint-enable @next/next/no-img-element */}
+          <div className="hero-view">
+            <div className="hero-photo" role="img" aria-label="The front of Seb's Hub: a black building with large yellow letters">
+              {/* eslint-disable @next/next/no-img-element */}
+              <img className="day" alt="" src="/photos/hero-day-2000.webp" srcSet="/photos/hero-day-1000.webp 1000w, /photos/hero-day-2000.webp 2000w" sizes="(max-width: 760px) 180vw, 100vw" />
+              <img className="night" alt="" src="/photos/hero-night-2000.webp" srcSet="/photos/hero-night-1000.webp 1000w, /photos/hero-night-2000.webp 2000w" sizes="(max-width: 760px) 180vw, 100vw" />
+              {/* eslint-enable @next/next/no-img-element */}
+            </div>
+            <PowerSwitch />
           </div>
           <div className="hero-text">
             <h1>
@@ -53,7 +56,6 @@ export default function IdeaOne() {
               <a href={contact.map} target="_blank" rel="noopener noreferrer">Get directions</a>
             </div>
           </div>
-          <PowerSwitch />
         </section>
 
         <section className="inside">
