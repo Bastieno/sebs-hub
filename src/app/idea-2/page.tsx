@@ -31,7 +31,7 @@ export default function IdeaTwo() {
         <LightingSign heading />
         <div className="open-row">
           <p>
-            Seb’s Hub is a co-working space in Bodija, Ibadan, with light and Wi-Fi 24 hours a day.
+            Seb’s Hub is a <span className="whitespace-nowrap">co-working</span> space in Bodija, Ibadan, with light and Wi-Fi 24&nbsp;hours&nbsp;a&nbsp;day.
             From {naira(hourly)} an hour.
           </p>
           <a className="button" href="#be">Pick your hours</a>
