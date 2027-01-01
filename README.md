@@ -13,8 +13,8 @@ The site for Seb's Hub, a co-working space in Bodija, Ibadan. Built with Next.js
 
 ### The two home pages
 
-- `/idea-2`, the neon sign, shows on most days.
-- `/idea-1`, the power cut, shows on the days and dates listed in `src/settings.ts`.
+- `/idea-1`, the power cut, shows on most days.
+- `/idea-2`, the neon sign, shows on the days and dates listed in `src/settings.ts`.
 
 Both addresses always work, so you can look at either page on any day. A change to the settings goes live when the site is next deployed.
 

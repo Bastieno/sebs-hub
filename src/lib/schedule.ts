@@ -8,5 +8,5 @@ export function homePage(now: Date, days: Day[], dates: DayDate[]) {
   const date = now.toLocaleDateString('en-CA', { ...lagos, year: 'numeric', month: '2-digit', day: '2-digit' })
   // Accept 2027-1-5 as well as 2027-01-05.
   const listed = dates.some((d) => d.split('-').map((n) => n.padStart(2, '0')).join('-') === date)
-  return listed || days.includes(day) ? '/idea-1' : '/idea-2'
+  return listed || days.includes(day) ? '/idea-2' : '/idea-1'
 }
