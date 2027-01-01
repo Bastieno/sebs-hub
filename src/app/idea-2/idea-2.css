@@ -25,14 +25,16 @@
 .bar-book { font-weight: 600; padding: 12px 0; }
 .bar-book:hover { text-decoration: underline; text-underline-offset: 6px; }
 
-.line { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--edge); padding: var(--gap) var(--edge) 0; align-items: start; }
+.line { padding: var(--gap) var(--edge) 0; }
+/* A word stays in view beside its own text, then scrolls away with it. */
+.pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--edge); align-items: start; }
 .word { position: sticky; top: 120px; padding-bottom: 40px; }
 .word .neon { height: clamp(96px, 11.5vw, 190px); width: auto; max-width: 100%; margin-left: -1.2%; }
 .line h2 { font-size: clamp(38px, 5vw, 76px); }
 .line h2 + p, .supplies + p { margin-top: 24px; font-size: 20px; max-width: 32em; }
-.bleed { grid-column: 1 / -1; margin: clamp(40px, 6vw, 88px) calc(var(--edge) * -1) 0; position: relative; }
+.bleed { margin: clamp(40px, 6vw, 88px) calc(var(--edge) * -1) 0; position: relative; }
 .bleed img { max-height: 92vh; object-fit: cover; object-position: 50% 30%; }
-.full { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px); position: relative; background: var(--bg); }
+.full { margin-top: clamp(40px, 5vw, 72px); }
 .included { margin-top: 24px; color: var(--dim); }
 
 .supplies { margin-top: 36px; }
@@ -56,7 +58,7 @@
   .sign-menu { gap: 11px; }
   .sign-menu .neon { height: 16px; }
   .bar-book { font-size: 15px; }
-  .line { grid-template-columns: minmax(0, 1fr); }
+  .pair { grid-template-columns: minmax(0, 1fr); }
   .word { position: static; padding-bottom: 24px; }
   .word .neon { height: 92px; }
   /* The big word has scrolled away by the second seat, so spell it out. */

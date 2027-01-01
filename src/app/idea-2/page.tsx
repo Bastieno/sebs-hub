@@ -45,13 +45,15 @@ export default function IdeaTwo() {
 
       <main>
         <section id="this" tabIndex={-1} className="line">
-          <SectionWord word="THIS" />
-          <div>
-            <h2><span className="sr-only">This </span>is the black building with the yellow letters.</h2>
-            <p>
-              It came out of a frustration: being ready to do good work, and having no light,
-              no space or no peace to do it in.
-            </p>
+          <div className="pair">
+            <SectionWord word="THIS" />
+            <div>
+              <h2><span className="sr-only">This </span>is the black building with the yellow letters.</h2>
+              <p>
+                It came out of a frustration: being ready to do good work, and having no light,
+                no space or no peace to do it in.
+              </p>
+            </div>
           </div>
           <div className="bleed">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -60,15 +62,17 @@ export default function IdeaTwo() {
         </section>
 
         <section id="must" tabIndex={-1} className="line">
-          <SectionWord word="MUST" />
-          <div>
-            <h2><span className="sr-only">It must </span>have light. So there are three ways to get it.</h2>
-            <ol className="supplies">
-              <li>Solar</li>
-              <li>The grid</li>
-              <li>A generator</li>
-            </ol>
-            <p>If one goes, two are left. Light is on 24 hours a day.</p>
+          <div className="pair">
+            <SectionWord word="MUST" />
+            <div>
+              <h2><span className="sr-only">It must </span>have light. So there are three ways to get it.</h2>
+              <ol className="supplies">
+                <li>Solar</li>
+                <li>The grid</li>
+                <li>A generator</li>
+              </ol>
+              <p>If one goes, two are left. Light is on 24 hours a day.</p>
+            </div>
           </div>
           <div className="bleed">
             <Photo name="table-side" alt="Two people working on laptops at the big table, under the neon sign" />
@@ -76,10 +80,12 @@ export default function IdeaTwo() {
         </section>
 
         <section id="be" tabIndex={-1} className="line">
-          <SectionWord word="BE" />
-          <div>
-            <h2><span className="sr-only">Be </span>here at 9am. Or at 2am.</h2>
-            <p>Choose your hours and we’ll find the cheapest way to pay for them.</p>
+          <div className="pair">
+            <SectionWord word="BE" />
+            <div>
+              <h2><span className="sr-only">Be </span>here at 9am. Or at 2am.</h2>
+              <p>Choose your hours and we’ll find the cheapest way to pay for them.</p>
+            </div>
           </div>
           <div className="full">
             <HoursPicker />
@@ -88,34 +94,38 @@ export default function IdeaTwo() {
         </section>
 
         <section id="the" tabIndex={-1} className="line">
-          <SectionWord word="THE" />
-          <div className="seat-list">
-            <h2 className="sr-only">The room</h2>
-            {seats.map((s) => (
-              <figure key={s.name}>
-                <h3><span className="sr-only">The&nbsp;</span>{s.title}</h3>
-                <Photo name={s.name} alt={s.alt} sizes="(max-width: 760px) 100vw, 60vw" />
-                <figcaption>{s.note}</figcaption>
-              </figure>
-            ))}
-            <div>
-              <h3><span className="sr-only">The&nbsp;</span>private offices</h3>
-              <p>
-                For calls, teams and trainings, with a projector.{' '}
-                <a href={whatsapp("Hello Seb's Hub, I'd like to ask about a private office or a group booking.")} target="_blank" rel="noopener noreferrer">
-                  Ask about offices and groups
-                </a>
-              </p>
+          <div className="pair">
+            <SectionWord word="THE" />
+            <div className="seat-list">
+              <h2 className="sr-only">The room</h2>
+              {seats.map((s) => (
+                <figure key={s.name}>
+                  <h3><span className="sr-only">The&nbsp;</span>{s.title}</h3>
+                  <Photo name={s.name} alt={s.alt} sizes="(max-width: 760px) 100vw, 60vw" />
+                  <figcaption>{s.note}</figcaption>
+                </figure>
+              ))}
+              <div>
+                <h3><span className="sr-only">The&nbsp;</span>private offices</h3>
+                <p>
+                  For calls, teams and trainings, with a projector.{' '}
+                  <a href={whatsapp("Hello Seb's Hub, I'd like to ask about a private office or a group booking.")} target="_blank" rel="noopener noreferrer">
+                    Ask about offices and groups
+                  </a>
+                </p>
+              </div>
             </div>
           </div>
         </section>
 
         <section id="place" tabIndex={-1} className="line">
-          <SectionWord word="PLACE" />
-          <div>
-            <h2><span className="sr-only">The place </span>is No. 32, Awolowo Avenue.</h2>
-            <div className="place-details"><Details /></div>
-            <Write />
+          <div className="pair">
+            <SectionWord word="PLACE" />
+            <div>
+              <h2><span className="sr-only">The place </span>is No. 32, Awolowo Avenue.</h2>
+              <div className="place-details"><Details /></div>
+              <Write />
+            </div>
           </div>
           <div className="full said"><Reviews /></div>
         </section>
