@@ -26,8 +26,23 @@ for (const [name, file] of Object.entries(photos))
     await (crops[name] ? sharp(file).extract(crops[name]) : sharp(file).rotate())
       .resize(w).webp({ quality: 74 }).toFile(out(`${name}-${w}.webp`))
 
+// The front from the side, a little darker so the pale sky sits better on a dark
+// page. The yellow letters keep their brightness.
+const side = await sharp(photo('Exterior', 'DSC_8014.JPG'))
+  .rotate().resize(2000).removeAlpha().raw().toBuffer({ resolveWithObject: true })
+for (let i = 0; i < side.data.length; i += 3) {
+  const x = (i / 3) % side.info.width
+  const y = Math.floor(i / 3 / side.info.width)
+  const [r, g, b] = side.data.subarray(i, i + 3)
+  const inSign = x > 950 && x < 1430 && y > 215 && y < 460
+  const keep = inSign ? Math.max(0, Math.min(1, ((r + g) / 2 - b - 40) / 60)) : 0
+  for (let c = 0; c < 3; c++) {
+    const v = side.data[i + c]
+    side.data[i + c] = v * keep + (v / 255) ** 1.2 * 205 * (1 - keep)
+  }
+}
 for (const w of [1000, 2000])
-  await sharp(photo('Exterior', 'DSC_8014.JPG')).rotate().resize(w).webp({ quality: 76 }).toFile(out(`front-day-${w}.webp`))
+  await sharp(side.data, { raw: side.info }).resize(w).webp({ quality: 78 }).toFile(out(`front-day-${w}.webp`))
 
 // The power cut hero needs the same view by day and by night. Until there is a
 // real night photo, the dark one is an edit of the daytime one. Once there are
