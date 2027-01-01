@@ -7,8 +7,10 @@
 .lighting-sign { width: min(100%, calc((100svh - 330px) * 2.3)); min-width: min(100%, 560px); margin-inline: auto; }
 .close .lighting-sign { width: min(100%, 1180px); }
 .sign-tall { display: none; }
-.open-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-bottom: 20px; }
-.open-row p { font-size: clamp(19px, 1.7vw, 24px); max-width: 32em; line-height: 1.4; }
+/* The ribs stop above the words, because text is hard to read across them. */
+.open-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; background: var(--bg); margin: 0 calc(var(--edge) * -1) -24px; padding: 32px var(--edge) 36px; }
+.close .open-row { margin-bottom: -64px; }
+.open-row p { font-size: clamp(21px, 17.5px + 0.9vw, 28px); font-weight: 500; max-width: 30em; line-height: 1.4; text-wrap: balance; }
 .tube, .tube-core { transition: stroke 0.12s; }
 .tube-halo { transition: opacity 0.18s; }
 
