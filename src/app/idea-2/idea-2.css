@@ -1,0 +1,64 @@
+/* Idea 2: the neon sign is the page. Colours come from the wall it hangs on. */
+:root { --bg: #292329; --fg: #f3f0f2; --dim: #b7adb5; --rule: #4b424b; }
+
+.two .wall { background: #2e272e repeating-linear-gradient(90deg, #0000 0 11px, #0000004d 11px 17px); padding: 24px var(--edge); }
+.two .open { min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+.two .close { padding-block: clamp(72px, 10vw, 150px) 64px; display: grid; gap: clamp(48px, 7vw, 96px); }
+.lighting-sign { width: min(100%, calc((100svh - 330px) * 2.3)); min-width: min(100%, 560px); margin-inline: auto; }
+.close .lighting-sign { width: min(100%, 1180px); }
+.sign-tall { display: none; }
+.open-row { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; flex-wrap: wrap; padding-bottom: 20px; }
+.open-row p { font-size: clamp(19px, 1.7vw, 24px); max-width: 32em; line-height: 1.4; }
+.tube, .tube-core { transition: stroke 0.12s; }
+.tube-halo { transition: opacity 0.18s; }
+
+.bar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; background: var(--bg); padding: 0 var(--edge); border-bottom: 1px solid var(--rule); }
+.sign-menu { display: flex; gap: 20px; }
+.sign-menu a { display: block; padding: 20px 0; }
+.sign-menu .neon { height: 24px; width: auto; }
+.sign-menu .tube { stroke-width: 16; }
+.sign-menu .tube-core { display: none; }
+.sign-menu .tube-halo { display: none; }
+.sign-menu a:hover .tube { stroke: #fff; }
+.bar-book { font-weight: 600; padding: 12px 0; }
+.bar-book:hover { text-decoration: underline; text-underline-offset: 6px; }
+
+.line { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 var(--edge); padding: var(--gap) var(--edge) 0; align-items: start; }
+.word { position: sticky; top: 120px; padding-bottom: 40px; }
+.word .neon { height: clamp(96px, 11.5vw, 190px); width: auto; max-width: 100%; margin-left: -1.2%; }
+.line h2 { font-size: clamp(38px, 5vw, 76px); }
+.line h2 + p, .supplies + p { margin-top: 24px; font-size: 20px; max-width: 32em; }
+.bleed { grid-column: 1 / -1; margin: clamp(40px, 6vw, 88px) calc(var(--edge) * -1) 0; position: relative; }
+.bleed img { max-height: 92vh; object-fit: cover; object-position: 50% 30%; }
+.full { grid-column: 1 / -1; margin-top: clamp(40px, 5vw, 72px); position: relative; background: var(--bg); }
+.included { margin-top: 24px; color: var(--dim); }
+
+.supplies { margin-top: 36px; }
+.supplies li { border-top: 1px solid var(--rule); padding: 14px 0; font-size: clamp(24px, 2.6vw, 36px); font-weight: 600; }
+
+.seat-list { display: grid; gap: clamp(64px, 8vw, 120px); }
+.seat-list h3 { font-size: clamp(38px, 5vw, 76px); margin-bottom: 24px; }
+.seat-list figcaption { margin-top: 14px; color: var(--dim); }
+.seat-list figure img { margin-right: calc(var(--edge) * -1); width: calc(100% + var(--edge)); max-width: none; }
+
+.place-details { margin-top: 36px; }
+.write { margin-top: 56px; }
+.said { padding-block: clamp(32px, 5vw, 72px) var(--gap); }
+
+@media (max-width: 760px) {
+  .sign-wide { display: none; }
+  .sign-tall { display: block; }
+  .open .lighting-sign, .close .lighting-sign { min-width: 0; width: min(100%, calc((100svh - 330px) * 0.5)); margin-inline: 0; }
+  .two .open { padding-top: 16px; }
+  .open-row .button { width: 100%; text-align: center; }
+  .sign-menu { gap: 11px; }
+  .sign-menu .neon { height: 16px; }
+  .bar-book { font-size: 15px; }
+  .line { grid-template-columns: minmax(0, 1fr); }
+  .word { position: static; padding-bottom: 24px; }
+  .word .neon { height: 92px; }
+  /* The big word has scrolled away by the second seat, so spell it out. */
+  .seat-list figure ~ figure h3 .sr-only, .seat-list div h3 .sr-only { position: static; width: auto; height: auto; margin: 0; clip-path: none; clip: auto; white-space: normal; }
+  .seat-list figure img { margin-inline: calc(var(--edge) * -1); width: calc(100% + var(--edge) * 2); }
+}
+@media (prefers-reduced-motion: reduce) { .site * { transition: none !important; } }

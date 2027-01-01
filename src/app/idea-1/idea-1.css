@@ -1,0 +1,94 @@
+/* Idea 1: the page loses power. Dark is the normal state; data-power="on"
+   on <html> puts the street's light back. */
+html[data-power='on'] {
+  --bg: var(--day);
+  --fg: #14171d;
+  --dim: #535b68;
+  --rule: #b9c1cb;
+  --error: #a02a08;
+  color-scheme: light;
+}
+/* Light goes at once and comes back softly. */
+.one, .one .hero-text, .one .top { transition: color 0.08s; }
+html, body, .one .hero-text, .one .top { transition: background-color 0.08s; }
+html[data-power='on'], html[data-power='on'] body, html[data-power='on'] .hero-text { transition-duration: 0.5s; }
+
+.one section { padding: 0 var(--edge); margin-bottom: var(--gap); }
+.one h2 + p { margin-top: 20px; max-width: 34em; font-size: 20px; }
+
+.one .top { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 36px; padding: 20px var(--edge); color: #eef0f3; }
+.one .top nav { display: flex; gap: 32px; margin-left: auto; font-weight: 550; }
+.one .top nav a { padding: 10px 0; }
+.one .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
+html[data-power='on'] .one .top nav { color: #14171d; }
+.one .hero .power { position: absolute; right: var(--edge); bottom: 44px; background: var(--bg); color: var(--fg); padding: 10px 18px 10px 12px; }
+
+.one .hero { position: relative; height: 100svh; min-height: 620px; max-height: 1100px; padding: 0; overflow: hidden; }
+.hero-photo, .hero-photo img { position: absolute; inset: 0; }
+.site .hero-photo img { height: 100%; object-fit: cover; object-position: 60% 22%; }
+.hero-photo .night { transition: opacity 0.07s linear; }
+html[data-power='on'] .hero-photo .night { opacity: 0; transition: opacity 0.6s ease; }
+.hero-text { position: absolute; left: 0; bottom: 0; width: min(47%, 760px); min-width: 560px; background: var(--bg); padding: 40px 48px 44px var(--edge); }
+.hero-text h1 { font-size: clamp(40px, 4.6vw, 80px); display: grid; white-space: nowrap; }
+.hero-text h1 span { grid-area: 1 / 1; }
+.when-on, html[data-power='on'] .when-off { visibility: hidden; }
+html[data-power='on'] .when-on { visibility: visible; }
+.hero-text p { margin-top: 20px; font-size: 20px; max-width: 29em; }
+.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 26px; font-weight: 600; }
+
+.inside-wide { margin: clamp(40px, 5vw, 72px) calc(var(--edge) * -1) 0; }
+
+.keep { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: center; }
+.supply { max-width: 680px; width: 100%; justify-self: end; }
+.supply-switches { display: grid; grid-template-columns: repeat(3, 1fr); }
+.supply-switches .power { flex-direction: column; gap: 6px; justify-self: center; }
+.supply svg { width: 100%; height: auto; margin-top: 8px; }
+.supply svg path, .supply svg circle { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; transition: stroke 0.1s, opacity 0.1s, fill 0.1s; }
+.supply svg .wire { stroke: var(--wire, #f2c500); stroke-width: 4; }
+.supply [data-live='false'] path, .supply [data-live='false'] circle { opacity: 0.35; }
+.supply svg [data-live='false'] .wire { stroke: var(--dim); opacity: 0.3; }
+.supply svg .shade { fill: var(--yellow); }
+.supply svg .screen { fill: var(--yellow); stroke: none; }
+.supply svg [data-live='false'] .shade { fill: none; }
+.supply svg [data-live='false'] .screen { opacity: 0; }
+.supply p { text-align: center; margin-top: 16px; font-weight: 600; min-height: 3em; }
+
+.seats { display: flex; gap: 20px; overflow-x: auto; margin: clamp(36px, 4vw, 56px) calc(var(--edge) * -1) 0; padding: 4px var(--edge) 20px; scroll-snap-type: x proximity; scroll-padding-left: var(--edge); scrollbar-color: var(--dim) transparent; }
+.seats figure { flex: none; scroll-snap-align: start; }
+.site .seats img { height: min(62vh, 620px); width: auto; max-width: none; }
+.seats figcaption { margin-top: 14px; color: var(--dim); }
+.seats b { color: var(--fg); margin-right: 6px; }
+.room-more { margin-top: 28px; font-size: 20px; }
+
+.picker { margin-top: 48px; }
+.included { margin-top: 24px; color: var(--dim); }
+
+.find-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 112px); margin-top: 56px; }
+
+/* The real sign hangs on a ribbed wall, so this stays dark either way. */
+.one .end { margin: 0; padding: clamp(72px, 10vw, 150px) var(--edge) 72px; color: #eef0f3; background: #1b181d repeating-linear-gradient(90deg, #0000 0 11px, #0006 11px 17px); }
+.end-sign { max-width: 1180px; margin: 0 auto; }
+.end-row { max-width: 1180px; margin: clamp(48px, 6vw, 88px) auto 0; display: flex; gap: 24px 40px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .one .top { padding-block: 14px; gap: 18px; }
+  .one .top nav { gap: 18px; font-size: 16px; }
+  .logo { width: 62px; height: 56px; }
+  .one .top nav a:first-child { display: none; }
+  .one .hero .power { bottom: auto; top: calc(50svh - 58px); right: 0; padding: 6px var(--edge) 6px 10px; font-size: 16px; }
+  .one .power i { width: 23px; height: 34px; }
+  .one .power i::after { height: 11px; transform: translateY(11px); }
+  .one .power[aria-checked='true'] i::after { transform: none; }
+  .one .hero { height: auto; min-height: 0; max-height: none; }
+  .hero-photo { position: relative; inset: auto; height: 50svh; }
+  .site .hero-photo img { object-position: 64% 20%; }
+  .hero-text { position: static; width: auto; min-width: 0; padding: 28px var(--edge) 0; }
+  .hero-text p { font-size: 18px; margin-top: 16px; }
+  .hero-actions { gap: 22px; }
+  .keep, .find-grid { grid-template-columns: 1fr; }
+  .site .seats img { width: 84vw; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .seats figure { width: 84vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *, html, body { transition: none !important; }
+}
