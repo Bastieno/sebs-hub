@@ -1,5 +1,5 @@
-/* Idea 1: the page loses power. Dark is the normal state; data-power="on"
-   on <html> puts the street's light back. */
+/* Idea 1: the page loses power. Dark is the base; data-power="on" on <html>
+   puts the street's light back. It starts from the visitor's light or dark mode. */
 html[data-power='on'] {
   --bg: var(--day);
   --fg: #14171d;

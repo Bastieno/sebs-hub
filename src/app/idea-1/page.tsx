@@ -42,7 +42,7 @@ export default function IdeaOne() {
           <div className="hero-text">
             <h1>
               <span className="when-off">They’ve taken light.<br />Not here.</span>
-              <span className="when-on" aria-hidden="true">A desk in Bodija,<br />any hour.</span>
+              <span className="when-on">A desk in Bodija,<br />any hour.</span>
             </h1>
             <p>
               Seb’s Hub is a <span className="whitespace-nowrap">co-working</span> space in Bodija, Ibadan, with light 24&nbsp;hours&nbsp;a&nbsp;day.

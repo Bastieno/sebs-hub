@@ -16,13 +16,12 @@ const subscribe = (fn: () => void) => {
 }
 const isOn = () => document.documentElement.dataset.power === 'on'
 
-// Runs before the first paint: start in daylight, then take the light once.
-// Visitors who ask for less motion, or who arrive part-way down, skip this.
-const opening = `(function(d){
-if(matchMedia('(prefers-reduced-motion: reduce)').matches||location.hash||scrollY>50)return;
-d.dataset.power='on';
-window.__cut=setTimeout(function(){delete d.dataset.power},1900);
-})(document.documentElement)`
+// Runs before the first paint, so nothing flashes: a device in light mode starts
+// with the light on, a device in dark mode starts with it taken.
+const opening = `(function(d,light){
+function match(){if(light.matches)d.dataset.power='on';else delete d.dataset.power}
+match();light.addEventListener('change',match);
+})(document.documentElement,matchMedia('(prefers-color-scheme: light)'))`
 
 export function PowerOpening() {
   return <script dangerouslySetInnerHTML={{ __html: opening }} />
@@ -38,7 +37,6 @@ export default function PowerSwitch() {
       aria-checked={on}
       aria-label="Street power"
       onClick={() => {
-        clearTimeout((window as { __cut?: number }).__cut)
         if (on) delete document.documentElement.dataset.power
         else document.documentElement.dataset.power = 'on'
       }}
